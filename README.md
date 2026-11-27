@@ -21,7 +21,7 @@
 
 | # | 파트 | 장면 |
 |---|---|---|
-| 0 | 만화로 보는 상황 | 만화 4장 → 좌표 격자가 자라남 (그림이 오기 전에는 표지로 대신) |
+| 0 | 만화로 보는 상황 | 만화 4장 → 좌표 격자가 자라남 (Genspark 픽셀아트) |
 | 1 | 인트로: 주판을 보니 고전 | 3D 주판, 다섯 줄에 방법 이름과 결과 |
 | 2 | 가장 넓은 길: SVM | 3D 판·여백 판, 서포트 3알 |
 | 3 | 고리를 들어 올리면: 커널 | 3D 바닥 고리 → 그릇 모양 → 수평 판 |
@@ -40,9 +40,9 @@ index.html              완성 페이지 (한 파일)
 data/classic_run.json   실험 기록 (tools/experiment.py, 시드 6)
 data/haru_lines.json    대사 · 화자 / haru_exp.json 표정 / comic.json 만화 4장
 data/sprites.json       하루 7장 · 주판봇 10장 표정 (캐릭터 팩, WebP)
-images/cover.webp       표지 (임시판 — Genspark 픽셀아트 표지로 교체 예정)
-images/comic/           만화 4장 c01_abacus · c02_classic · c03_five_rods · c04_grid (.webp)
-tools/                  experiment.py · sprites.py · write_lines.py · cover.py · build_page.py · page_template.html · scenes_main.js · helpers3d.js · comic.js · end.js
+images/cover.webp       표지 (Genspark 16비트 픽셀아트, 원본 images/src/)
+images/comic/           만화 4장 (Genspark) c01_abacus · c02_classic · c03_five_rods · c04_grid (.webp)
+tools/                  experiment.py · sprites.py · write_lines.py · build_page.py · page_template.html · scenes_main.js · helpers3d.js · comic.js · end.js
 ```
 
 다시 만들기 (저장소 맨 위 폴더, 옆에 `fruitfly-lab-expressions` 필요):
