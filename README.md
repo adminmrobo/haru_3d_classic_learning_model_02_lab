@@ -3,7 +3,7 @@
 > 조수 하루의 3차원 실험실 · EP.06 · 2층 실험대 (4, 0, 10)
 > 나누고, 묶고, 줄이고, 재 보기 — 하루가 주판봇의 주판을 보고 '고전'을 떠올리고, 주판봇과 주판알 다섯 줄로 고전 머신러닝 다섯 가지를 튕겨 봅니다.
 
-페이지: https://adminmrobo.github.io/haru_3d_classic_ml_model_01_lab/
+페이지: https://adminmrobo.github.io/haru_3d_classic_learning_model_02_lab/
 
 ## 핵심 숫자
 
