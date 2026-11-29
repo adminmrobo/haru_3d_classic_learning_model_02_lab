@@ -1,7 +1,44 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ko", "auto": true, "key": "haru_3d_classic_learning_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>하루의 실험실 EP.06 : 주판봇의 고전 머신러닝 — 나누고, 묶고, 줄이고, 재 보기</title>
 <meta name="description" content="조수 하루가 주판봇의 주판을 보고 '고전'을 떠올리고, 주판봇과 함께 SVM·커널·KNN·K-means·PCA·편향과 분산을 주판알 데이터로 직접 돌려 3차원 좌표 방에서 보여 줍니다. 서포트 3/80 · PCA 0.989 · 차수 12 오차 0.565.">
@@ -85,6 +122,16 @@ header h1{margin:6px 0 2px}
 .lead0{margin:0 0 12px;color:var(--mute);max-width:56ch}
 .parts .lab{color:var(--mute)}
 </style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="하루의 실험실 EP.06 : 주판봇의 고전 머신러닝 — 나누고, 묶고, 줄이고, 재 보기">
+<meta name="dc.title" content="하루의 실험실 EP.06 : 주판봇의 고전 머신러닝 — 나누고, 묶고, 줄이고, 재 보기">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="안상선">
+<meta name="dcterms.isPartOf" content="하루의 실험실 EP.06 : 주판봇의 고전 머신러닝 — 나누고, 묶고, 줄이고, 재 보기">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html">
 </head>
 <body>
 <header>
@@ -120,6 +167,22 @@ header h1{margin:6px 0 2px}
     <div class="card note">하루·주판봇 그림: 캐릭터 팩 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">fruitfly-lab-expressions</a>. 모든 숫자는 <code>tools/experiment.py</code>(시드 6)를 실행한 결과입니다(여백 2.673 · 서포트 3/80 · 고리 0.683 → 1.000 · KNN 0.875 → 0.950 · K-means 20번 중 18번 · PCA 0.989 · 차수 1/3/12 오차 0.316/0.117/0.565). 데이터는 주판봇 창고의 주판알로 만든 예시 데이터입니다.</div>
   </aside>
 </div>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version":"1.0","page":"index","nodes":[{"id":"lab:method/knn","type":"Method","label":{"ko":"KNN","en":"k-nearest neighbors"},"page":"index","anchor":"#ltitle","level":2,"status":"known","confidence":"medium","coverage":"explained","domain":["stats","biz","fin"],"match":[],"auto":"autokg-2026-11-24","definition":{"ko":"새 데이터와 가장 가까운 K개 이웃의 다수결(또는 평균)로 예측하는 알고리즘."}},{"id":"lab:method/pca","type":"Term","label":{"ko":"PCA","en":"principal component analysis"},"page":"index","anchor":"#ltitle","level":2,"status":"known","confidence":"medium","coverage":"explained","domain":["stats","biz","math"],"match":[],"auto":"autokg-2026-11-24","definition":{"ko":"주성분 분석. 분산이 가장 큰 방향의 축으로 투영하는 선형 차원 축소."}},{"id":"lab:concept/variance","type":"Concept","label":{"ko":"분산","en":"variance"},"page":"index","anchor":"#ltitle","level":2,"status":"known","confidence":"medium","coverage":"explained","domain":["stats","math","econ"],"match":[],"auto":"autokg-2026-11-24","definition":{"ko":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}},{"id":"lab:concept/bias","type":"Concept","label":{"ko":"편향","en":"Bias"},"page":"index","anchor":"#ltitle","level":2,"status":"known","confidence":"medium","coverage":"explained","domain":["stats","dl","ai"],"match":[],"auto":"autokg-2026-11-24","definition":{"ko":"가중합에 더하는 값. 얼마나 쉽게 반응할지를 정한다."}},{"id":"lab:method/svm","type":"Method","label":{"ko":"SVM","en":"support vector machine"},"page":"index","anchor":"#ltitle","level":2,"status":"known","confidence":"medium","coverage":"mentioned","domain":["stats","biz","fin"],"match":[],"auto":"autokg-2026-11-24","definition":{"ko":"두 클래스 사이 여백(마진)이 가장 넓은 경계를 찾는 분류 알고리즘."}},{"id":"lab:topic/knn","type":"Topic","label":{"ko":"k-최근접 이웃","en":"k-nearest neighbors"},"page":"index","anchor":"#kg","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[]},{"id":"lab:topic/pca","type":"Topic","label":{"ko":"주성분 분석","en":"Principal component analysis"},"page":"index","anchor":"#kg","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[]},{"id":"lab:topic/dispersion","type":"Topic","label":{"ko":"퍼짐","en":"Measures of dispersion"},"page":"index","anchor":"#kg","level":1,"status":"known","confidence":"high","coverage":"mentioned","domain":["stats"],"match":[]},{"id":"lab:topic/unbiasedness","type":"Topic","label":{"ko":"불편성","en":"Unbiasedness"},"page":"index","anchor":"#kg","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["stats"],"match":[]},{"id":"lab:topic/svm","type":"Topic","label":{"ko":"서포트 벡터 머신","en":"Support vector machine"},"page":"index","anchor":"#kg","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[]}],"edges":[{"s":"lab:method/knn","p":"lab:broader","o":"lab:topic/knn","anchor":"#ltitle","confidence":"medium"},{"s":"lab:method/pca","p":"lab:broader","o":"lab:topic/pca","anchor":"#ltitle","confidence":"medium"},{"s":"lab:concept/variance","p":"lab:broader","o":"lab:topic/dispersion","anchor":"#ltitle","confidence":"medium"},{"s":"lab:concept/bias","p":"lab:broader","o":"lab:topic/unbiasedness","anchor":"#ltitle","confidence":"medium"},{"s":"lab:method/svm","p":"lab:broader","o":"lab:topic/svm","anchor":"#ltitle","confidence":"medium"},{"s":"lab:method/knn","p":"lab:prerequisiteOf","o":"lab:method/svm","anchor":"#ltitle","confidence":"medium","note":"다른 해설 페이지에서 확인된 관계"},{"s":"lab:concept/bias","p":"lab:contrastsWith","o":"lab:concept/variance","anchor":"#ltitle","confidence":"medium","note":"다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"하루의 실험실 EP.06 : 주판봇의 고전 머신러닝 — 나누고, 묶고, 줄이고, 재 보기","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"하루의 실험실 EP.06 : 주판봇의 고전 머신러닝 — 나누고, 묶고, 줄이고, 재 보기","schema:about":[{"@id":"lab:method/knn"},{"@id":"lab:method/pca"},{"@id":"lab:concept/variance"},{"@id":"lab:concept/bias"},{"@id":"lab:method/svm"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/knn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"KNN","@language":"ko"},{"@value":"k-nearest neighbors","@language":"en"}],"skos:definition":[{"@value":"새 데이터와 가장 가까운 K개 이웃의 다수결(또는 평균)로 예측하는 알고리즘.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#ltitle","lab:broader":[{"@id":"lab:topic/knn"}],"skos:broader":[{"@id":"lab:topic/knn"}],"lab:prerequisiteOf":[{"@id":"lab:method/svm"}]},{"@id":"lab:method/pca","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"PCA","@language":"ko"},{"@value":"principal component analysis","@language":"en"}],"skos:definition":[{"@value":"주성분 분석. 분산이 가장 큰 방향의 축으로 투영하는 선형 차원 축소.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#ltitle","lab:broader":[{"@id":"lab:topic/pca"}],"skos:broader":[{"@id":"lab:topic/pca"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#ltitle","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/bias","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"편향","@language":"ko"},{"@value":"Bias","@language":"en"}],"skos:definition":[{"@value":"가중합에 더하는 값. 얼마나 쉽게 반응할지를 정한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#ltitle","lab:broader":[{"@id":"lab:topic/unbiasedness"}],"skos:broader":[{"@id":"lab:topic/unbiasedness"}],"lab:contrastsWith":[{"@id":"lab:concept/variance"}]},{"@id":"lab:method/svm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SVM","@language":"ko"},{"@value":"support vector machine","@language":"en"}],"skos:definition":[{"@value":"두 클래스 사이 여백(마진)이 가장 넓은 경계를 찾는 분류 알고리즘.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#ltitle","lab:broader":[{"@id":"lab:topic/svm"}],"skos:broader":[{"@id":"lab:topic/svm"}]},{"@id":"lab:topic/knn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"k-최근접 이웃","@language":"ko"},{"@value":"k-nearest neighbors","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/pca","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"주성분 분석","@language":"ko"},{"@value":"Principal component analysis","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/unbiasedness","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"불편성","@language":"ko"},{"@value":"Unbiasedness","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/svm","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"서포트 벡터 머신","@language":"ko"},{"@value":"Support vector machine","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title":"하루의 실험실 EP.06 : 주판봇의 고전 머신러닝 — 나누고, 묶고, 줄이고, 재 보기","number":"01","series":"하루의 실험실 EP.06 : 주판봇의 고전 머신러닝 — 나누고, 묶고, 줄이고, 재 보기","date":"2026-11-29","version":"1.1","creator":[{"name":"안상선","role":"author"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],"about":["lab:method/knn","lab:method/pca","lab:concept/variance","lab:concept/bias","lab:method/svm"],"basedOn":[],"educationalLevel":"입문~중급","license":"","url":"https://adminmrobo.github.io/haru_3d_classic_learning_model_02_lab/index.html","registry":"KG_00_registry 0.3","seeAlso":"","suggestedCitation":"안상선 (2026). 하루의 실험실 EP.06 : 주판봇의 고전 머신러닝 — 나누고, 묶고, 줄이고, 재 보기. 하루의 실험실 EP.06 : 주판봇의 고전 머신러닝 — 나누고, 묶고, 줄이고, 재 보기, v1.1."}</script>
+<!-- /lab-kg:body -->
 <footer style="border-top:1px solid var(--line);padding:16px max(3vw,16px);font-size:12px;color:var(--mute)">
   원작 아이디어: SVM·KNN·K-means·PCA·편향–분산을 한 장씩 그린 인포그래픽 카드 다섯 장(MindFrame Labs, 08~12/60). 원본 그림·숫자·로고는 쓰지 않았고, 주판알 데이터를 새로 만들어 다시 계산했습니다.
   · 출처: K. Pearson (1901) 'On lines and planes of closest fit' · E. Fix &amp; J. Hodges (1951) 최근접 이웃 판별 보고서 · J. MacQueen (1967) 'k-means' · S. Geman, E. Bienenstock &amp; R. Doursat (1992) 편향–분산 · C. Cortes &amp; V. Vapnik (1995) 'Support-vector networks'
@@ -503,5 +566,8 @@ function loop(){const now=performance.now(),T=(now-t0)/1000,el=(now-lineStart)/1
 go(0);requestAnimationFrame(loop);
 }
 </script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.js"></script>
+<!-- /lab-kg:script -->
 </body>
 </html>
